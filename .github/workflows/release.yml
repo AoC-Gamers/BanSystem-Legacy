@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  SOURCEMOD_ARCHIVE_URL: https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7223-linux.tar.gz
+  SOURCEMOD_VERSION: ${{ vars.SOURCEMOD_VERSION }}
 
 jobs:
   prepare-release:
@@ -34,7 +34,7 @@ jobs:
 
       - name: Resolve release tag
         id: release
-        run: bash ./scripts/ci-resolve-release.sh "${GITHUB_REF_NAME}"
+        run: make --no-print-directory resolve-release
 
       - name: Ensure tag points to main history
         shell: bash
@@ -54,6 +54,14 @@ jobs:
       contents: write
 
     steps:
+      - name: Validate organization SourceMod version
+        shell: bash
+        run: |
+          if [[ ! "$SOURCEMOD_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Set the AoC-Gamers Actions variable SOURCEMOD_VERSION to a SourceMod branch such as 1.12."
+            exit 1
+          fi
+
       - name: Check out repository
         uses: actions/checkout@v5
         with:
@@ -62,25 +70,28 @@ jobs:
       - name: Install SourceMod build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes curl tar python3
+          sudo apt-get install --yes curl tar python3 make
 
       - name: Verify GitHub CLI
         run: gh --version
 
       - name: Build SourceMod artifact
-        run: bash ./scripts/ci-build-sourcemod.sh
+        run: |
+          make deps-smx SOURCEMOD_ARCHIVE_URL=
+          make build-smx
+          make package-smx
 
       - name: Package release assets
         env:
           RELEASE_VERSION: ${{ needs.prepare-release.outputs.version }}
-        run: bash ./scripts/ci-package-release-assets.sh
+        run: make release RELEASE_BASENAME="bansystem-$RELEASE_VERSION"
 
       - name: Extract release notes from changelog
         env:
           RELEASE_VERSION: ${{ needs.prepare-release.outputs.version }}
         run: |
           mkdir -p dist/release
-          bash ./scripts/ci-extract-changelog-release-notes.sh "$RELEASE_VERSION" dist/release/release-notes.md
+          make release-notes
 
       - name: Create GitHub release
         env:

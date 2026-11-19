@@ -1,0 +1,65 @@
+{
+  "build": {
+    "plugins": {
+      "bansystem": [
+        "bansystem_core",
+        "bansystem_access",
+        "bansystem_comm",
+        "bansystem_sprays",
+        "bansystem_sprays_view",
+        "bansystem_adminsync",
+        "bansystem_adminmenu"
+      ]
+    }
+  },
+  "artifact": {
+    "addons": {
+      "sourcemod": {
+        "scripting": {
+          "files": [
+            "bansystem_core.sp",
+            "bansystem_access.sp",
+            "bansystem_comm.sp",
+            "bansystem_sprays.sp",
+            "bansystem_sprays_view.sp",
+            "bansystem_adminsync.sp",
+            "bansystem_adminmenu.sp"
+          ],
+          "dirs": [
+            "bansystem_core",
+            "bansystem_access",
+            "bansystem_comm",
+            "bansystem_sprays",
+            "bansystem_adminsync"
+          ],
+          "include": {
+            "files": [
+              "bansystem_core.inc",
+              "bansystem_access.inc",
+              "bansystem_comm.inc",
+              "bansystem_sprays.inc",
+              "bansystem_adminsync.inc",
+              "bansystem_shared.inc"
+            ]
+          }
+        },
+        "translations": {
+          "files": [
+            "bansystem_core.phrases.txt",
+            "bansystem_access.phrases.txt",
+            "bansystem_comm.phrases.txt",
+            "bansystem_sprays.phrases.txt",
+            "bansystem_sprays_view.phrases.txt",
+            "bansystem_adminsync.phrases.txt",
+            "bansystem_adminmenu.phrases.txt"
+          ]
+        },
+        "configs": {
+          "dirs": [
+            "sql-init-bansystem/mysql"
+          ]
+        }
+      }
+    }
+  }
+}

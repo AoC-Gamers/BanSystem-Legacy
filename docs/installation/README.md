@@ -53,7 +53,7 @@ En una base nueva, importa en este orden:
 
 Core crea `view_bansystem_active_summary`, que depende de las vistas activas de acceso, comunicación y sprays. Por eso los tres schemas modulares deben crear primero sus tablas y vistas, aunque no cargues alguno de esos plugins.
 
-`core_schema.sql` elimina y vuelve a crear `bansystem_summary`. No lo ejecutes sobre una base existente: perderías el summary. Para actualizar, usa una migración versionada que preserve datos, columnas adicionales, vistas y triggers; respáldala y valídala antes de desplegarla. La migración específica para core v1 con extensión callvote está documentada en [SQL_INIT_SCRIPTS.md](SQL_INIT_SCRIPTS.md).
+`core_schema.sql` elimina y vuelve a crear `bansystem_summary`. No lo ejecutes sobre una base existente: perderías el summary. Para actualizar, usa una migración versionada que preserve datos, columnas adicionales, vistas y triggers; respáldala y valídala antes de desplegarla. La migración específica para core v1 con extensión callvote está documentada en [SQL_INIT_SCRIPTS.md](../database/README.md).
 
 ## Configuracion de databases.cfg
 

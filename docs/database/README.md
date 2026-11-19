@@ -57,3 +57,13 @@ La version del plugin y la version del schema no son lo mismo. El plugin valida 
 - la documentacion oficial de SourceMod indica que el comportamiento del threader es indefinido si la query devuelve multiples resultsets, caso comun en `CALL`.
 - para `auth summary`, `detail lookup` y otros flujos de join, `BanSystem` debe preferir `SELECT` directos sobre vistas o tablas.
 - los procedures listados arriba siguen siendo validos para mutaciones o tareas administrativas que no dependan de leer resultsets via threader.
+
+## Consultas desde SourceMod
+
+Usa `SELECT` directos para las consultas asíncronas de autorización, resumen
+y detalle. `SQL_TQuery` no ofrece un manejo fiable de todos los resultsets
+de `CALL`. El esquema de runtime usa sentencias directas, vistas y triggers.
+
+MySQL es la fuente de verdad. El core puede usar [SQLite](sqlite.md) como
+caché local. `accountid` es la identidad interna y `steamid64` se conserva
+para interoperabilidad.
