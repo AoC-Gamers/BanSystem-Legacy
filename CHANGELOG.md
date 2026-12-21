@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Core 1.2.2 elimina la detección de la biblioteca de cambio de mapa y sus mensajes de diagnóstico.
 - Sincroniza SteamIDTools con 2.5.0 y separa el stock offline del include de API; conserva los helpers de argumentos.
 - La selección local de transporte usa un sentinel propio de proveedor ausente, separado de `SteamIDToolsProvider_Auto`.
 

@@ -10,7 +10,7 @@
 #include <steamidtools>
 #define REQUIRE_PLUGIN
 
-#define BANSYSTEM_CORE_VERSION "1.2.1"
+#define BANSYSTEM_CORE_VERSION "1.2.2"
 #define BANSYSTEM_CORE_DEBUG_LOG "logs/bansystem/BanSystem_Core.log"
 #define BANSYSTEM_CORE_DB_RETRY_INTERVAL 30.0
 
@@ -38,7 +38,6 @@ bool g_bCorePrimaryReady;
 bool g_bCoreCacheReady;
 bool g_bCoreAuthReady;
 bool g_bCoreMapTransitionActive;
-bool g_bCoreHasL4D2ChangeLevel;
 bool g_bCorePrimaryConnectPending;
 bool g_bCoreCacheConnectPending;
 bool g_bCorePrimaryValidationPending;
@@ -117,14 +116,13 @@ public void OnPluginStart()
 	g_alCoreLocalCleanCache = new ArrayList();
 	g_smCoreRegisteredModules = new StringMap();
 	g_bCoreMapTransitionActive = true;
-	g_bCoreHasL4D2ChangeLevel = LibraryExists("l4d2_changelevel");
 	g_eCoreRegisteredModuleMask = kBSCoreModule_None;
 
 	BSEnsureAutoExecFolder();
 	AutoExecConfig(true, "bansystem_core", BANSYSTEM_AUTOEXEC_FOLDER);
-	BSNormalLogToFileEx(g_cvBSLogMode, "[BanSystem Core]", "startup", "Plugin started. version=%s changelevel=%d", BANSYSTEM_CORE_VERSION, g_bCoreHasL4D2ChangeLevel ? 1 : 0);
+	BSNormalLogToFileEx(g_cvBSLogMode, "[BanSystem Core]", "startup", "Plugin started. version=%s", BANSYSTEM_CORE_VERSION);
 
-	BSCore_Debug("Core bootstrap initialized. l4d2_changelevel=%d", g_bCoreHasL4D2ChangeLevel);
+	BSCore_Debug("Core bootstrap initialized.");
 }
 
 public void OnConfigsExecuted()
@@ -146,16 +144,6 @@ public void OnMapEnd()
 {
 	BSCore_BeginMapTransition();
 	BSCore_QueueConnectedClientsForMapTransition();
-}
-
-public void OnLibraryAdded(const char[] szName)
-{
-	BSCore_OnLibraryAdded(szName);
-}
-
-public void OnLibraryRemoved(const char[] szName)
-{
-	BSCore_OnLibraryRemoved(szName);
 }
 
 public void OnClientDisconnect(int iClient)

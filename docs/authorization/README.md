@@ -53,7 +53,7 @@ Efectos:
 
 - si el backend todavia no esta listo, Core permite continuar despues del timeout
 - los callbacks viejos se descartan por userid, accountid y generacion
-- `l4d2_changelevel` puede estar presente, pero el flujo principal de transicion se apoya en `OnMapStart` y `OnMapEnd`
+- Core gestiona las transiciones mediante `OnMapStart` y `OnMapEnd`.
 
 ## API relacionada
 

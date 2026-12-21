@@ -44,21 +44,3 @@ stock void BSCore_MaybeFinalizeMapTransition()
 	BSCore_TransitionLog("Map transition completed. Processing queued core auth states.");
 	BSCore_ProcessQueuedAuthorizationChecks();
 }
-
-stock void BSCore_OnLibraryAdded(const char[] szName)
-{
-	if (StrEqual(szName, "l4d2_changelevel", false))
-	{
-		g_bCoreHasL4D2ChangeLevel = true;
-		BSCore_TransitionLog("Detected l4d2_changelevel library.");
-	}
-}
-
-stock void BSCore_OnLibraryRemoved(const char[] szName)
-{
-	if (StrEqual(szName, "l4d2_changelevel", false))
-	{
-		g_bCoreHasL4D2ChangeLevel = false;
-		BSCore_TransitionLog("l4d2_changelevel library removed.");
-	}
-}
